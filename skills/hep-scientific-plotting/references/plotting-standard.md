@@ -13,7 +13,7 @@
 9. Ratio、Residual 与 Pull
 10. 二维图与 colorbar
 11. 文字、单位和范围
-12. 主副面板协调
+12. 论文尺寸、字号与主副面板
 13. PDF 输出
 14. Caption
 15. 异常形态
@@ -30,6 +30,16 @@
 单位或 bin-width 变换对值和误差同时应用。mask 标明原因与范围；真实负值与大误差保留，不用隐藏它们改善外观。
 
 ## 3. DataFactory 封装
+
+绘图前调用项目环境中的 DataFactory 样式，再设置本图所需的物理尺寸、字号及用户明确要求的局部参数：
+
+```python
+from datafactory.plot import apply_style
+
+apply_style()
+```
+
+现有 Notebook 入口或公开封装已经调用时，沿用其初始化即可。字体、线型和配色以该样式为基础；用户指定其他样式时遵循用户要求。论文中的最终字号与画布尺寸按第 12 节确定。
 
 复用项目提供的公开接口与样式，保留权重和误差语义。封装中的 errorbar、stairs、formatter 和元数据都可以满足要求，源码无需重复这些调用。仅为具体缺陷通过公开参数或返回的 axes 补充显示；不复制或修改库实现。
 
@@ -112,24 +122,50 @@ DELPHI 实验标识、Open Data/Simulation、年份与能量属于实验元数�
 
 优先工程计数法、无加性 offset，进位指数取 3 的倍数；项目有明确格式要求时遵循项目。无需为了 tick 数值区间或 formatter/API 写法持续调整已可读的图。
 
-## 12. 主副面板协调
+## 12. 论文尺寸、字号与主副面板
+
+论文用图按最终插入宽度创建画布。`0.5\linewidth` 指插入位置所在正文或栏宽的一半，A4 纸张尺寸本身不能确定它。优先读取用户要求或论文模板；规格缺省时，以 A4 正文宽 160 mm、图宽 80 mm、正文字号 10.5 pt 作为半栏排版的起点，并在交付说明中注明假设。
+
+让最终排版中的 xlabel、ylabel、刻度、legend 及其 title、colorbar 和 ratio/residual 标签与正文字号相当。直接按最终图宽绘制时可使用正文的 pt 值；若大画布另行缩小，按 `最终字号 = 源字号 × 插入宽度 / PDF页面宽度` 换算，两种宽度使用相同单位。以导出 PDF 的实际页面宽度为准，不以屏幕放大后的观感判断。
+
+以下是已按第 3 节初始化样式后的半栏主图加 ratio 示例；正文宽、字号、高度和边距随实际模板及内容调整：
+
+```python
+text_width_mm = 160.   # 示例 A4 正文宽；以实际插入位置的 linewidth 为准。
+width_mm      = 0.5 * text_width_mm
+height_mm     = 88.    # 含 ratio 的示例高度，按内容安排。
+font_pt       = 10.5   # 示例正文字号；在最终宽度下设置。
+plt.rcParams.update({
+    "font.size": font_pt, "axes.labelsize": font_pt, "axes.titlesize": font_pt,
+    "xtick.labelsize": font_pt, "ytick.labelsize": font_pt,
+    "legend.fontsize": font_pt, "legend.title_fontsize": font_pt,
+})
+fig, (ax, ratio_ax) = plt.subplots(
+    2, 1, sharex=True, figsize=(width_mm / 25.4, height_mm / 25.4),
+    gridspec_kw={"height_ratios": [3, 1], "hspace": 0.1},
+)
+fig.subplots_adjust(left=0.28, right=0.97, bottom=0.17, top=0.92)
+```
 
 首次运行前用 figsize、GridSpec height_ratios 和边距准备布局。主图大致接近 4:3，上下主副面板等宽且共享 x 轴；副面板高度以看清 residual 为准，可直接沿用 DataFactory 布局。
 
 用 `fig.align_ylabels((main_ax, sub_ax))` 或封装已有的等价方式协调 y labels；只显示必要的共享刻度。给标头、legend、参数面板留适当空间，排版目标尺寸下文字清晰，无关键遮挡即可。
 
-不要求通过 `set_aspect`、`set_box_aspect` 锁定主副面板或达到精确比例；这些设置可能令共享 x 轴的实际绘图区宽度不一致。科学结果和可读性已满足时，不再为留白比例、面板高度或字体偏好追加迭代。
+不要求通过 `set_aspect`、`set_box_aspect` 锁定主副面板或达到精确比例；这些设置可能令共享 x 轴的实际绘图区宽度不一致。科学结果、约定字号和可读性已满足时，不再为留白比例、面板高度或字体外观偏好追加迭代。
 
 ## 13. PDF 输出
 
 默认只交付 PDF；Subject 使用动态 caption 变量、拼接字符串或封装提供的内容均可：
 
 ```python
-fig.savefig(output_path, bbox_inches="tight", metadata={"Subject": caption})
+plt.rcParams["savefig.bbox"] = None  # 定宽导出，保留预设的页面尺寸。
+fig.savefig(output_path, metadata={"Subject": caption})
 plt.show()  # 交互式；无头运行用 plt.close(fig)
 ```
 
-Subject 写明图意和来源；Notebook 使用已知 notebook 路径/cell 标识。命名和目录沿用项目约定，不同语义的产物应可区分。裁切后确认标签完整，不要求唯一的 savefig 参数组合。
+若使用 `bbox_inches="tight"` 裁切，按裁切后的 PDF 页面宽度重核第 12 节的插入比例与最终字号。用边距容纳标签，并在目标插入尺寸下查看 PDF，确认文字完整。
+
+Subject 写明图意和来源；Notebook 使用已知 notebook 路径/cell 标识。命名和目录沿用项目约定，不同语义的产物应可区分。不要求唯一的 savefig 参数组合。
 
 ## 14. Caption
 
