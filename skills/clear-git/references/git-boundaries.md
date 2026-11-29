@@ -17,7 +17,8 @@
 
 - diff/show/log 读取 patch 时加 `--no-ext-diff --no-textconv`。
 - commit/merge 加 `-c commit.gpgSign=false`，并使用 `--no-gpg-sign`，以免启动外部签名程序。报告提交未签名；仓库强制签名时报告限制并暂停写操作。
-- 路径涉及 clean/smudge/process 过滤器、外部 merge driver 或其他外部执行入口时，先停止可能触发它们的操作。不要运行它们，也不要替换内容过滤器来强行提交；这可能改变实际入库内容。可继续执行不会触发这些入口的 Git 只读检查。
+- `clear-git` 和 `mergeto` 允许 Git 按现有配置调用 `nbstripout` 的 clean/smudge/process 过滤器；先检查实际配置，确认执行的确为 `nbstripout`，并留意 notebook 输出可能被清除。此例外不适用于其他命令或过滤器。
+- 路径涉及其他 clean/smudge/process 过滤器、外部 merge driver 或其他外部执行入口时，先停止可能触发它们的操作。不要运行它们，也不要替换内容过滤器来强行提交；这可能改变实际入库内容。可继续执行不会触发这些入口的 Git 只读检查。
 - 操作消息直接作为 Git 参数或标准输入传入，避免启动编辑器、执行消息中的 shell 展开或创建项目脚本。对用户提供的 ref 验证后作为单独参数传入，路径使用 `--` 分隔。
 
 ## 保留工作与授权范围
