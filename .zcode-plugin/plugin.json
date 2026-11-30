@@ -1,7 +1,7 @@
 {
   "name": "skills-hep",
-  "version": "0.5.1",
-  "description": "Reusable skills for high-energy physics research: analysis scripting, Mermaid diagrams, scientific plotting, literature research, academic writing, and Git operations.",
+  "version": "0.6.0",
+  "description": "Reusable skills for high-energy physics research: anomaly investigation, analysis scripting, Mermaid diagrams, scientific plotting, literature research, academic writing, and Git operations.",
   "author": {
     "name": "CHE Yuzhi"
   },

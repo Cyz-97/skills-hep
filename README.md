@@ -1,11 +1,12 @@
 # skills-hep
 
-面向高能物理研究的 Skills 插件集合，覆盖分析脚本编写、架构与流程示意图、科研绘图、文献调研、学术写作和 Git 运维。
+面向高能物理研究的 Skills 插件集合，覆盖异常成因调查、分析脚本编写、架构与流程示意图、科研绘图、文献调研、学术写作和 Git 运维。
 
 ## 按任务选择成员
 
 | 你的任务 | 使用成员 | 详细说明 |
 |---|---|---|
+| 调查异常现象的原因，以互补实验验证并给出正向图表报告 | `why` | [独立调查、可证伪假设与正向解释](skills/why/SKILL.md) |
 | 编写或重构面向流程的 PyROOT / DataFactory 分析脚本 | `coding` | [计算分工与 PART+cell 写法](skills/coding/SKILL.md) |
 | 用 Mermaid 表达代码架构、HEP 分析流程、样本成分或资源开销 | `diagram` | [选图规则与示例](skills/diagram/SKILL.md) |
 | 已有最终结果，需要绘制或审查 DELPHI 科研图 | `hep-scientific-plotting` | [任务边界与绘图指引](skills/hep-scientific-plotting/SKILL.md) |
@@ -36,6 +37,14 @@ codex plugin marketplace add git@github.com:Cyz-97/skills-hep.git --ref main
 
 提供相应材料后，可直接使用以下提示词。ZCode 中可输入 `/` 并从 Skills 列表选择对应成员，再描述任务。
 
+成因调查：
+
+```text
+使用 $why，调查这张结果图中的异常趋势。
+在独立工作区复现问题，提出可证伪假设，并执行两到三种互补验证。
+按原因、机制、结果组织图表报告，最后复现原图并叠加实验对照。
+```
+
 示意图：`使用 $diagram，根据当前代码画出 Data 和 MC 从输入到物理结果的流程。`
 
 绘图：
@@ -55,6 +64,7 @@ codex plugin marketplace add git@github.com:Cyz-97/skills-hep.git --ref main
 
 ## 依赖概览
 
+- **成因调查成员：** 复用项目已有的计算环境，并为逻辑链各环节调用适用作图成员；不安装新的运行依赖，实验与产物保存在独立工作区。
 - **分析脚本成员：** 复用项目的 PyROOT、DataFactory 和 Matplotlib 环境；模块自带一个合成示例。
 - **示意图成员：** 提供 Mermaid 指引和四份可编辑示例；预览使用已有的 Mermaid 渲染器。
 - **绘图成员：** 使用项目提供的分析环境和 DataFactory；渲染与几何检查使用 Matplotlib、mplhep 和 NumPy，纯静态检查使用 Python 标准库。插件不安装这些依赖。
