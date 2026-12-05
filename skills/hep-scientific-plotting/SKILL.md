@@ -18,7 +18,7 @@ description: 绘制或审查 DELPHI 高能物理科研图，包括 Data/MC、拟
 - 明确输入和样本身份：计数/密度、绝对/形状比较、权重及误差来源；仅使用已提供的信息。
 - 表达最终结果：Data errorbar，MC stairs 加无外边框的 hatched 误差；单位、归一化和误差含义由轴标签与 caption 说明。
 - 保持科学定义：中心值和误差使用同一变换；权重只应用一次；ratio 的分子误差与独立分母误差带分清来源。零分母或无效 bin 显示为缺失，不将占位值当成测量。已有图不能修改时，在交付说明中标记限制。
-- 初始化样式与成图尺寸：按绘图规范 §3 调用 DataFactory `apply_style()`；论文用图按 §12 先确定最终插入宽度和正文字号，再创建 figure。
+- 初始化样式与成图尺寸：按绘图规范 §3 调用 DataFactory `apply_style()`；独立环境可直接使用随技能提供的 [style.mplstyle](assets/style.mplstyle)。论文用图按 §12 先确定最终插入宽度和正文字号，再创建 figure。
 - 准备布局：主图大致接近 4:3 即可；优先上下主图与 ratio/residual 等宽、共享 x 轴、标签可读。使用 figure/GridSpec/边距组织面板，不强制用 `set_aspect` 或 `set_box_aspect` 锁定主副面板；二维等比例物理坐标按需使用数据 aspect。
 - 拟合图展示上游参数及误差、$\chi^2/\mathrm{ndf}$ 和定义清楚的 residual；准备好标头、图例和必要的留白。
 - 保存 PDF，并在 Subject 中写明 caption 与来源；交互式环境显示图像，无头运行关闭 figure。
