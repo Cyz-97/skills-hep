@@ -41,7 +41,7 @@ apply_style()
 
 现有 Notebook 入口或公开封装已经调用时，沿用其初始化即可。技能内的 [style.mplstyle](../assets/style.mplstyle) 是 DataFactory 同名文件的完整副本，可直接查看其设计；更新样式时同步维护 DataFactory、技能源码和当前使用的技能副本。独立于 DataFactory 的绘图可用 `plt.style.use(style_path)`，其中 `style_path` 是本技能 `assets/style.mplstyle` 的绝对路径。
 
-样式默认按最终 80 × 60 mm 画布、10.5 pt 正文设置；轴标签和刻度文字为 10.5 pt，`font.size` 为 7 pt（正文的 2/3），供 legend、legend title 及画框内的所有说明文字使用。legend 与 legend title 使用 `medium` 继承这一默认值，`ax.text`、`annotate`、拟合参数及框内实验标头也按此字号；第三方封装显式指定字号时，通过其公开参数调整。主/次刻度长度为 5/3 pt，刻度、轴框、plot、hist/stairs 与 errorbar 的线宽均以 0.5 pt 为基准，避免半栏图中过粗。Matplotlib 的 errorbar 误差线默认继承 `lines.linewidth`，端帽继承 `lines.markeredgewidth`，没有独立的 `errorbar.linewidth` 样式项。已有封装或调用显式设置 `figsize`、字号、`linewidth`/`elinewidth`/`capthick` 时会覆盖样式，按本图需要通过公开参数调整。
+样式中的 `figure.figsize` 只提供单个物理图的 80 × 60 mm 输出起点，不是多子图页面的总尺寸；多图画布按第 12 节扩展。默认正文字号为 10.5 pt；轴标签和刻度文字为 10.5 pt，`font.size` 为 7 pt（正文的 2/3），供 legend、legend title 及画框内的所有说明文字使用。legend 与 legend title 使用 `medium` 继承这一默认值，`ax.text`、`annotate`、拟合参数及框内实验标头也按此字号；第三方封装显式指定字号时，通过其公开参数调整。主/次刻度长度为 5/3 pt，刻度、轴框、plot、hist/stairs 与 errorbar 的线宽均以 0.5 pt 为基准，避免半栏图中过粗。Matplotlib 的 errorbar 误差线默认继承 `lines.linewidth`，端帽继承 `lines.markeredgewidth`，没有独立的 `errorbar.linewidth` 样式项。已有封装或调用显式设置 `figsize`、字号、`linewidth`/`elinewidth`/`capthick` 时会覆盖样式，按本图需要通过公开参数调整。
 
 字体、线型和配色以该样式为基础；用户指定其他样式时遵循用户要求。论文中的最终字号与画布尺寸按第 12 节确定。
 
@@ -128,16 +128,20 @@ DELPHI 实验标识、Open Data/Simulation、年份与能量属于实验元数�
 
 ## 12. 论文尺寸、字号与主副面板
 
-论文用图按最终插入宽度创建画布。`0.5\linewidth` 指插入位置所在正文或栏宽的一半，A4 纸张尺寸本身不能确定它。优先读取用户要求或论文模板；规格缺省时，采用样式内 A4 正文宽 160 mm、图宽 80 mm、单面板画布高 60 mm、正文字号 10.5 pt 的半栏基准，并在交付说明中注明假设。带 ratio/residual 时保持图宽与字号，按内容增加高度。
+半栏大小约束的是每个独立物理图在论文中的最终占用尺寸（含轴标签与图例），figure 只是容纳这些图的画布。`0.5\linewidth` 指插入位置所在正文或栏宽的一半，A4 纸张尺寸本身不能确定它。优先读取用户要求或论文模板；规格缺省时，以 A4 正文宽 160 mm、每图宽 80 mm、单主图高约 60 mm、正文字号 10.5 pt 为起点，并注明假设。
 
-让最终排版中的 xlabel、ylabel、刻度、colorbar 和 ratio/residual 轴标签与正文字号相当；legend、legend title 及画框内的所有说明文字（包括 `text`、`annotate`、拟合参数和框内实验标头）约为正文字号的 2/3。直接按最终图宽绘制时，分别使用正文及其 2/3 的 pt 值；若大画布另行缩小，按 `最终字号 = 源字号 × 插入宽度 / PDF页面宽度` 换算，两种宽度使用相同单位。以导出 PDF 的实际页面宽度为准，不以屏幕放大后的观感判断。
+不同物理意义的图默认分别创建 figure，分别保存 PDF。共享横轴或纵轴、且合并有助于直接比较时可以放到同一画布；沿用用户明确要求的布局。包含多个主图时，画布宽高按每图尺寸及行列数增加，并留出间距和边距。例如 2 × 2 的四个主图各需约 80 × 60 mm 时，画布起点约为 160 × 120 mm，另加必要间距；不能把四图装进总共 80 × 60 mm 的画布，也不能靠缩小字体补偿。若论文位置容纳不了这样的组合，优先拆图，而非将整页组合缩到半栏。
 
-以下是已按第 3 节初始化样式后的半栏主图加 ratio 示例；正文宽、字号、高度和边距随实际模板及内容调整：
+主图及其共享 x 轴的 ratio/residual 属于一张物理图的配套主副面板：保持主图的半栏宽度、正常高度和字号，给副面板增加额外高度。副面板可较矮，不需另占一个完整半栏图的大小。
+
+让最终排版中的 xlabel、ylabel、刻度、colorbar 和 ratio/residual 轴标签与正文字号相当；legend、legend title 及画框内的所有说明文字（包括 `text`、`annotate`、拟合参数和框内实验标头）约为正文字号的 2/3。直接按最终图宽绘制时，分别使用正文及其 2/3 的 pt 值；若大画布另行缩小，按 `最终字号 = 源字号 × 插入宽度 / PDF页面宽度` 换算，两种宽度使用相同单位。以导出 PDF 的实际页面宽度为准；组合图还应核对缩放后每个主图的物理尺寸，不以整页画布或屏幕放大后的观感代替逐图判断。
+
+以下是已按第 3 节初始化样式后的一张半栏物理图（主图加共享 x 轴的 ratio）示例；正文宽、字号、高度和边距随实际模板及内容调整：
 
 ```python
 text_width_mm = 160.   # 示例 A4 正文宽；以实际插入位置的 linewidth 为准。
 width_mm      = 0.5 * text_width_mm
-height_mm     = 88.    # 含 ratio 的示例高度，按内容安排。
+height_mm     = 88.    # 在主图所需高度之外，为 ratio 额外留出高度。
 font_pt       = 10.5   # 示例正文字号；在最终宽度下设置。
 in_frame_pt   = (2. / 3.) * font_pt
 plt.rcParams.update({

@@ -1,5 +1,8 @@
 ### DataFactory publication style (based on Matplotlib classic)
-# Default: 80 x 60 mm at final insertion size; half of a 160 mm A4 text width.
+# Single-plot default: 80 x 60 mm; half of a 160 mm A4 text width per physics plot.
+# figure.figsize is not a whole-page budget for multiple plots: scale the canvas
+# with rows/columns and spacing, keep font sizes, and add height for ratio panels.
+# Prefer separate figures for different physics plots unless they share axes.
 # Body-size axis labels/ticks are 10.5 pt; in-frame text defaults to 7 pt (2/3 body).
 # Legend entries/titles use "medium" to inherit the 7 pt default; ax.text/annotate do too.
 # For another body size, scale axis fonts and font.size together in the 3:2 ratio.
