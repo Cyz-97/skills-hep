@@ -61,6 +61,14 @@
 
 **A2 — Academic Humanizer，用户指定的本地技能，版本0.3.3，声明许可MIT。** 2026-10-24读取其SKILL.md，借鉴Layer 1–3中的通用/学术语言模式与学术例外，整理为[语言模式简表](prose-patterns.md)。采用范围为模式识别和修改方向；条目经中文改写、合并与语境适配，科学含义规则沿用ch11。该模块随起草和编辑使用，未移植原技能的独立审计流程、词频阈值、固定引文数量或基金申请流程。
 
+## 直接表达参考
+
+**A3 — Kiterlin，Anti-Defensive Writing，GitHub `main` 分支，2026-12-08读取。** [仓库](https://github.com/Kiterlin/anti-defensive-writing)、[原始技能](https://github.com/Kiterlin/anti-defensive-writing/blob/main/SKILL.md)、[上游MIT许可](https://github.com/Kiterlin/anti-defensive-writing/blob/main/LICENSE)。实际核查英文核心规则、必要限定、重写流程、段落组织、技术方案/SOP及扩充规则中的指标取舍、不利结果和审稿意见处理，并查阅README与许可；原始说明和许可留在本次任务的临时材料中，未运行上游安装器或测试。
+
+新增判断：先辨别语句的信息作用，再调整主张、范围和限定的位置。细化已有规则：主题句先交代段意、精简层叠保留词、明确具体适用条件、报告指标取舍。采用边界：保留影响科学解释的限定和不利证据，原文例句不能充当新增事实；不采用机械删否定词、升级主张或隐藏局限的改法。
+
+方法已中文改写并合并到[ch11](../chapters/ch11-language.md#直接表达与必要限定)，[语言模式简表](prose-patterns.md)只提供识别入口；用户指定的六项通用检查集中在SKILL.md维护。保留 Copyright (c) 2026 Kiterlin 及[完整MIT许可](anti-defensive-writing-LICENSE.txt)；改编不表示上游作者认可。本次仅验证文档组织与行为例子，未宣称独立评测或写作效果提升。
+
 ## 中文专业术语来源
 
 **D1 — 刘连寿、舒忠铭、李家荣编，《物理学词典·粒子物理学分册》，科学出版社，1982年10月第1版，统一书号17031·151。** 来源为用户提供的同名Markdown附件。2026-10-24读取版权页、使用说明、名词目录、正文标题及英文索引选段；从名词目录整理[351个中英词目](particle-physics-terms.md)，保留原书页码，供[中文术语指南](chinese-terminology.md)按需查用。仅收词目对照，未收释文、图片、副词条与人名附录；正文释义未逐条精读，原书影像未核对。
